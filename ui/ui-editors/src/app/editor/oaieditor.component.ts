@@ -347,6 +347,8 @@ export class OaiEditorComponent extends AbstractApiEditorComponent implements On
         this.otEngine().executeCommand(otCmd, true);
 
         this.onCommandExecuted.emit(otCmd);
+
+
         this.postDocumentChange();
 
         // If we're in embedded mode, immediately finalize the command (no collaboration server is present)

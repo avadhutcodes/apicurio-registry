@@ -49,6 +49,7 @@ export class OpenApiEditorComponent implements EditorComponent {
     public documentChanged(): any {
         this.logger.info("[OpenApiEditorComponent] Detected a document change");
         const newValue: ApiDefinition = this.apiEditor.getValue();
+
         const message: any = {
             type: "apicurio_onChange",
             data: {

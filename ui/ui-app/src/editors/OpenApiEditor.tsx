@@ -88,6 +88,7 @@ export const OpenApiEditor: DraftEditor = (props: OpenApiEditorProps) => {
             console.info("[OpenApiEditor] Loading editor data from 'string' without content conversion.");
             value = props.content.content as string;
         }
+         
         const message: any = {
             type: "apicurio-editingInfo",
             // tslint:disable-next-line:object-literal-sort-keys

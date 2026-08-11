@@ -379,6 +379,8 @@ export const EditorPage: FunctionComponent<PageProperties> = () => {
 
     // Called when the user makes an edit in the editor.
     const onEditorChange = (value: EditorContent): void => {
+        console.log("value:",value);
+        console.log("current draft content:",draftContent);
         setCurrentContent(value);
     };
 
@@ -403,6 +405,15 @@ export const EditorPage: FunctionComponent<PageProperties> = () => {
         setReferencesDirty(true);
     };
 
+   
+
+const editorDraftContent: DraftContent = {
+    ...draftContent,
+    content: typeof currentContent === "string"
+        ? currentContent
+        : draftContent.content
+};
+
     const notDraftEmptyState = (
         <EmptyState titleText="Not a Draft" icon={WarningTriangleIcon} variant={EmptyStateVariant.sm}>
             <EmptyStateBody>
@@ -418,9 +429,9 @@ export const EditorPage: FunctionComponent<PageProperties> = () => {
     const protoEditor: React.ReactElement = (
         <ProtoEditor content={draftContent} onChange={onEditorChange}/>
     );
-
+/* key={`openapi-${snapshotKey}-${iframeEditorKey}`}*/
     const openapiEditor: React.ReactElement = (
-        <OpenApiEditor key={`openapi-${snapshotKey}-${iframeEditorKey}`} content={draftContent} onChange={onEditorChange}/>
+        <OpenApiEditor content={draftContent} onChange={onEditorChange}/>
     );
 
     const asyncapiEditor: React.ReactElement = (
