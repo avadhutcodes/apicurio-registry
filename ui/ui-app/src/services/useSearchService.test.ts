@@ -11,18 +11,8 @@ const { getRegistryClientMock } = vi.hoisted(() => {
     return { getRegistryClientMock: vi.fn() };
 });
 
-vi.mock("@apicurio/common-ui-components", () => ({
+vi.mock("@apitomy/common-ui-components", () => ({
     useAuth: () => ({})
-}));
-
-vi.mock("@sdk/lib/sdk", () => ({
-    RegistryClientFactory: { createRegistryClient: vi.fn() }
-}));
-vi.mock("@sdk/lib/generated-client/apicurioRegistryClient.ts", () => ({
-    ApicurioRegistryClient: class {}
-}));
-vi.mock("@sdk/lib/generated-client/models", () => ({
-    Labels: {}
 }));
 
 vi.mock("@utils/rest.utils.ts", async (importOriginal) => {
